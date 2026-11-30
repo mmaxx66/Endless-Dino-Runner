@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://bwf141yoyyr4c"]
+
+[ext_resource type="Texture2D" uid="uid://dbplu37nk4l7d" path="res://assets/img/obstacles/stump.png" id="1_c6xkf"]
+
+[node name="Stump" type="Area2D" unique_id=857168681]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1062092913]
+texture_filter = 1
+scale = Vector2(4, 4)
+texture = ExtResource("1_c6xkf")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=1711352794]
+scale = Vector2(4, 4)
+polygon = PackedVector2Array(11.5, -15, 0, -7.25, -2.75, -3.25, -11, -6.5, -20, 14, 21.5, 14)
