@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://0ffd3b3lifbn" path="res://scenes/bg.tscn" id="1_sugp2"]
 [ext_resource type="PackedScene" uid="uid://c4ihhar6nu5u7" path="res://scenes/ground.tscn" id="2_jyhfs"]
 [ext_resource type="PackedScene" uid="uid://b0brpwboqci3t" path="res://scenes/dino.tscn" id="3_tbgi4"]
+[ext_resource type="PackedScene" uid="uid://c70byw3bpywan" path="res://scenes/Hud.tscn" id="5_tbgi4"]
 
 [node name="Main" type="Node" unique_id=1763424335]
 script = ExtResource("1_jyhfs")
@@ -13,7 +14,9 @@ script = ExtResource("1_jyhfs")
 [node name="Ground" parent="." unique_id=856542586 instance=ExtResource("2_jyhfs")]
 
 [node name="Dino" parent="." unique_id=1680868314 instance=ExtResource("3_tbgi4")]
-position = Vector2(155, 458)
+position = Vector2(124, 471)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=710299394]
 position = Vector2(576, 324)
+
+[node name="HUD" parent="." unique_id=877669340 instance=ExtResource("5_tbgi4")]
