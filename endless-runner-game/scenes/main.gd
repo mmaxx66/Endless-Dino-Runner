@@ -72,7 +72,7 @@ func _process(delta):
 func generate_obs():
 	# genrate ground obstacles
 	if obstacles.is_empty():
-		var obs_type = obstacle_types[randi() % obstacle_types.sizes()]
+		var obs_type = obstacle_types[randi() % obstacle_types.size()]
 		var obs
 		obs = obs_type.instantiate()
 
