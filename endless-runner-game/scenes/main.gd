@@ -13,6 +13,8 @@ var bird_heights := [200, 390]
 #game variables
 const DINO_START_POS := Vector2i(150, 485)
 const CAM_START_POS := Vector2i(576, 324)
+var diffculty 
+const MAX_DIFFICLTY : int = 2 
 var score : int
 const SCORE_MODIFIER : int = 10
 var speed : float
@@ -35,6 +37,8 @@ func new_game():
 	score = 0
 	show_score()
 	game_running = false
+	diffculty = 0 
+	  
 	#reset the nodes
 	$Dino.position = DINO_START_POS
 	$Dino.velocity = Vector2i(0, 0)
@@ -48,9 +52,11 @@ func new_game():
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
 	if game_running:
+		#speed up game adjust diffculty 
 		speed = START_SPEED + score / SPEED_MODIFIER
 		if speed > MAX_SPEED:
 			speed = MAX_SPEED
+			adjust_difficulty()
 		
 		#genrate obstacles
 		generate_obs()
@@ -76,15 +82,23 @@ func generate_obs():
 	if obstacles.is_empty() or last_obs.position.x < score + randi_range(300, 500):    
 		var obs_type = obstacle_types[randi() % obstacle_types.size()]
 		var obs
-		var max_obs = 3 
+		var max_obs = diffculty + 1 
 		for i in range(randi() % max_obs + 1):
 			obs = obs_type.instantiate()
 			var obs_height = obs.get_node("Sprite2D").texture.get_height()
 			var obs_scale = obs.get_node("Sprite2D").scale
-			var obs_x : int = screen_size.x + score + 100 + (i *100)
+			var obs_x : int = screen_size.x + score + 100 + (i *100)   
 			var obs_y : int = screen_size.y - ground_height - (obs_height * obs_scale.y / 2) + 5
 			last_obs = obs
 			add_obs(obs, obs_x, obs_y)
+		#additionally random chance to spawn a bird
+		if diffculty == 0:#MAX_DIFFICLTY: 
+			if (randi() % 2) == 0:
+				#generate bird obstacles 
+				obs = bird_scene.instantiate()
+				var obs_x : int = screen_size.x + score + 100
+				var obs_y : int = bird_heights[randi() % bird_heights.size()]
+				add_obs(obs, obs_x, obs_y)
 
 func add_obs(obs, x, y):
 	obs.position = Vector2i(x, y)
@@ -92,4 +106,12 @@ func add_obs(obs, x, y):
 	obstacles.append(obs)
 
 func show_score():
-	$HUD.get_node("ScoreLabel").text  = "SCORE: " + str(score / SCORE_MODIFIER)
+	$HUD.get_node("ScoreLabel").text = "SCORE: " + str(score / SCORE_MODIFIER)
+	
+func adjust_diifculty():
+	$HUD.get_node("ScoreLabel").text = "SCORE: " +  str(score / SCORE_MODIFIER)
+
+func adjust_difficulty():
+	diffculty = score / SPEED_MODIFIER
+	if diffculty > MAX_DIFFICLTY:
+		diffculty = MAX_DIFFICLTY
