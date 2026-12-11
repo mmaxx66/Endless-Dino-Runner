@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://c4ihhar6nu5u7" path="res://scenes/ground.tscn" id="2_jyhfs"]
 [ext_resource type="PackedScene" uid="uid://b0brpwboqci3t" path="res://scenes/dino.tscn" id="3_tbgi4"]
 [ext_resource type="PackedScene" uid="uid://c70byw3bpywan" path="res://scenes/Hud.tscn" id="5_tbgi4"]
+[ext_resource type="PackedScene" uid="uid://c5dt2b4scjgia" path="res://scenes/game_over.tscn" id="6_tefeu"]
 
 [node name="Main" type="Node" unique_id=1763424335]
 script = ExtResource("1_jyhfs")
@@ -20,3 +21,6 @@ position = Vector2(124, 471)
 position = Vector2(576, 324)
 
 [node name="HUD" parent="." unique_id=877669340 instance=ExtResource("5_tbgi4")]
+
+[node name="GameOver" parent="." unique_id=772381939 instance=ExtResource("6_tefeu")]
+process_mode = 2

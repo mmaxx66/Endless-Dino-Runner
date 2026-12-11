@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://c5dt2b4scjgia"]
+
+[ext_resource type="FontFile" uid="uid://cub7r25d4swvm" path="res://assets/fonts/retro.ttf" id="1_xeevv"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7dg1w"]
+bg_color = Color(1, 0.6, 0.6, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lyatw"]
+bg_color = Color(0, 0.26666668, 0.96862745, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sjb2t"]
+bg_color = Color(0.8039216, 0.10980392, 0.8745098, 1)
+
+[node name="GameOver" type="CanvasLayer" unique_id=772381939]
+
+[node name="Button" type="Button" parent="." unique_id=1341026234]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -125.0
+offset_top = -27.5
+offset_right = 125.0
+offset_bottom = 27.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("1_xeevv")
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleBoxFlat_7dg1w")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_lyatw")
+theme_override_styles/hover = SubResource("StyleBoxFlat_sjb2t")
+text = "RESTART"

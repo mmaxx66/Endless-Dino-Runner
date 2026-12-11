@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://ciu5et858luqg"]
 
+[ext_resource type="Script" uid="uid://dvp6k3dh1bvtb" path="res://scenes/bird.gd" id="1_3po83"]
 [ext_resource type="Texture2D" uid="uid://clkfmntp0lbra" path="res://assets/img/obstacles/Bird.png" id="1_kqhkv"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_3po83"]
@@ -46,6 +47,7 @@ height = 100.0
 size = Vector2(69, 51)
 
 [node name="Bird" type="Area2D" unique_id=915057402]
+script = ExtResource("1_3po83")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1738775016]
 texture_filter = 1
@@ -53,7 +55,7 @@ scale = Vector2(4, 4)
 sprite_frames = SubResource("SpriteFrames_bdh3x")
 animation = &"flying"
 frame = 1
-frame_progress = 0.08904883
+frame_progress = 0.18596025
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=461089914]
 position = Vector2(25, -3)

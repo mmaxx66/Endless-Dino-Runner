@@ -17,6 +17,7 @@ var diffculty
 const MAX_DIFFICLTY : int = 2 
 var score : int
 const SCORE_MODIFIER : int = 10
+var high_score : int
 var speed : float
 const START_SPEED : float = 10.0
 const MAX_SPEED : int = 25
@@ -30,6 +31,7 @@ var last_obs
 func _ready() -> void:
 	screen_size = get_window().size
 	ground_height = $Ground.get_node("Sprite2D").texture.get_height()
+	$GameOver.get_node("Button").pressed.connect(new_game)
 	new_game()
 
 func new_game():
@@ -37,7 +39,13 @@ func new_game():
 	score = 0
 	show_score()
 	game_running = false
+	get_tree().paused = false
 	diffculty = 0 
+	
+	#delete all obstacles
+	for obs in obstacles:
+		obs.queue_free()
+	obstacles.clear()
 	  
 	#reset the nodes
 	$Dino.position = DINO_START_POS
@@ -46,8 +54,9 @@ func new_game():
 	$Ground.position = Vector2i(0, 0)
 	
 
-#reset hud
+	#reset hud and game over screen
 	$HUD.get_node("StartLabel").show()
+	$GameOver.hide()
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
@@ -72,10 +81,18 @@ func _process(delta):
 		#update ground position 
 		if $Camera2D.position.x - $Ground.position.x > screen_size.x * 1.5:
 			$Ground.position.x += screen_size.x
+			
+		#remove obstacles that have gone off screen
+		for obs in obstacles:
+			if obs.position.x < ($Camera2D.position.x - screen_size.x):
+				remove_obs(obs)
+			
 	else:
 		if Input.is_action_pressed("ui_accept"):
 			game_running = true
 			$HUD.get_node("StartLabel").hide()
+
+
 
 func generate_obs():
 	# genrate ground obstacles
@@ -91,6 +108,8 @@ func generate_obs():
 			var obs_y : int = screen_size.y - ground_height - (obs_height * obs_scale.y / 2) + 5
 			last_obs = obs
 			add_obs(obs, obs_x, obs_y)
+			
+			
 		#additionally random chance to spawn a bird
 		if diffculty == 0:#MAX_DIFFICLTY: 
 			if (randi() % 2) == 0:
@@ -100,7 +119,7 @@ func generate_obs():
 				var obs_y : int = bird_heights[randi() % bird_heights.size()]
 				add_obs(obs, obs_x, obs_y)
 		#additionally random chance to spawn a bird 
-		if diffculty == 0: #MAX_DIFFICLTY:
+		if diffculty == MAX_DIFFICLTY:
 			if (randi() % 2) == 0: 
 				#generate bird obstacles
 				obs = bird_scene.instantiate()
@@ -110,11 +129,25 @@ func generate_obs():
 
 func add_obs(obs, x, y):
 	obs.position = Vector2i(x, y)
+	obs.body_entered.connect(hit_obs)
 	add_child(obs)
 	obstacles.append(obs)
+	
+func remove_obs(obs):
+	obs.queue_free()
+	obstacles.erase(obs)
+	
+func hit_obs(body):
+	if body.name == "Dino":
+		game_over()
 
 func show_score():
 	$HUD.get_node("ScoreLabel").text = "SCORE: " + str(score / SCORE_MODIFIER)
+	
+func check_high_score():
+	if score > high_score:
+		high_score = score
+		$HUD.get_node("HighScoreLabel").text = "HIGH SCORE: " + str(high_score / SCORE_MODIFIER)
 	
 func adjust_diifculty():
 	$HUD.get_node("ScoreLabel").text = "SCORE: " +  str(score / SCORE_MODIFIER)
@@ -123,3 +156,9 @@ func adjust_difficulty():
 	diffculty = score / SPEED_MODIFIER
 	if diffculty > MAX_DIFFICLTY:
 		diffculty = MAX_DIFFICLTY
+
+func game_over():
+	check_high_score()
+	get_tree().paused = true
+	game_running = false
+	$GameOver.show()
