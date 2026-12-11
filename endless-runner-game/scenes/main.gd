@@ -65,7 +65,7 @@ func _process(delta):
 		speed = START_SPEED + score / SPEED_MODIFIER
 		if speed > MAX_SPEED:
 			speed = MAX_SPEED
-			adjust_difficulty()
+		adjust_difficulty()
 		
 		#genrate obstacles
 		generate_obs()
@@ -115,7 +115,7 @@ func generate_obs():
 			if (randi() % 2) == 0: 
 				#generate bird obstacles
 				obs = bird_scene.instantiate()
-				var obs_x : int = screen_size.x + 100 
+				var obs_x : int = screen_size.x + score + 100 
 				var obs_y : int = bird_heights[randi() % bird_heights.size()]
 				add_obs(obs, obs_x, obs_y)
 
