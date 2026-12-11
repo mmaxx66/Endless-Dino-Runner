@@ -19,7 +19,7 @@ var score : int
 const SCORE_MODIFIER : int = 10
 var high_score : int
 var speed : float
-const START_SPEED : float = 10.0
+const START_SPEED : float = 6.0
 const MAX_SPEED : int = 25
 const SPEED_MODIFIER : int = 5000
 var screen_size : Vector2i
@@ -111,14 +111,6 @@ func generate_obs():
 			
 			
 		#additionally random chance to spawn a bird
-		if diffculty == 0:#MAX_DIFFICLTY: 
-			if (randi() % 2) == 0:
-				#generate bird obstacles 
-				obs = bird_scene.instantiate()
-				var obs_x : int = screen_size.x + score + 100
-				var obs_y : int = bird_heights[randi() % bird_heights.size()]
-				add_obs(obs, obs_x, obs_y)
-		#additionally random chance to spawn a bird 
 		if diffculty == MAX_DIFFICLTY:
 			if (randi() % 2) == 0: 
 				#generate bird obstacles
