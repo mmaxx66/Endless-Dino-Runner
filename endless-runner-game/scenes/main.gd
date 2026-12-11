@@ -99,6 +99,14 @@ func generate_obs():
 				var obs_x : int = screen_size.x + score + 100
 				var obs_y : int = bird_heights[randi() % bird_heights.size()]
 				add_obs(obs, obs_x, obs_y)
+		#additionally random chance to spawn a bird 
+		if diffculty == 0: #MAX_DIFFICLTY:
+			if (randi() % 2) == 0: 
+				#generate bird obstacles
+				obs = bird_scene.instantiate()
+				var obs_x : int = screen_size.x + 100 
+				var obs_y : int = bird_heights[randi() % bird_heights.size()]
+				add_obs(obs, obs_x, obs_y)
 
 func add_obs(obs, x, y):
 	obs.position = Vector2i(x, y)
