@@ -111,7 +111,7 @@ func generate_obs():
 			
 			
 		#additionally random chance to spawn a bird
-		if diffculty == MAX_DIFFICLTY:
+		if diffculty >= 1:
 			if (randi() % 2) == 0: 
 				#generate bird obstacles
 				obs = bird_scene.instantiate()
